@@ -1,0 +1,13 @@
+package com.sportrealm.dto;
+
+import jakarta.validation.constraints.Size;
+import java.time.Instant;
+
+public record UpdateMatchRequest(
+    Long homeTeamId,
+    Long awayTeamId,
+    @Size(max = 50) String round,
+    @Size(max = 50) String groupName,
+    Integer matchNumber,
+    Instant scheduledAt,
+    @Size(max = 255) String venue) {}

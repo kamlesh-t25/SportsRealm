@@ -1,0 +1,46 @@
+-------------------------------------------------------------------------------
+Test set: com.sportrealm.service.MatchServiceListSummariesTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.252 s <<< FAILURE! -- in com.sportrealm.service.MatchServiceListSummariesTest
+com.sportrealm.service.MatchServiceListSummariesTest.listSummaries_mineOnly_liveFilterIsAppliedWithinUserMatches -- Time elapsed: 0.008 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "com.sportrealm.service.PlayingXiService.getStatus(java.lang.Long)" because "this.playingXiService" is null
+	at com.sportrealm.service.MatchService.toResponse(MatchService.java:1123)
+	at com.sportrealm.service.MatchService.toResponse(MatchService.java:1086)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:575)
+	at java.base/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:260)
+	at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)
+	at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)
+	at java.base/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)
+	at com.sportrealm.service.MatchService.listMine(MatchService.java:651)
+	at com.sportrealm.service.MatchService.loadUserCandidateMatches(MatchService.java:676)
+	at com.sportrealm.service.MatchService.listSummaries(MatchService.java:663)
+	at com.sportrealm.service.MatchServiceListSummariesTest.listSummaries_mineOnly_liveFilterIsAppliedWithinUserMatches(MatchServiceListSummariesTest.java:147)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+com.sportrealm.service.MatchServiceListSummariesTest.listSummaries_mineOnly_includesDraftTournamentLiveMatchForAssignedScorer -- Time elapsed: 0.002 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "com.sportrealm.service.PlayingXiService.getStatus(java.lang.Long)" because "this.playingXiService" is null
+	at com.sportrealm.service.MatchService.toResponse(MatchService.java:1123)
+	at com.sportrealm.service.MatchService.toResponse(MatchService.java:1086)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:575)
+	at java.base/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:260)
+	at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)
+	at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)
+	at java.base/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)
+	at com.sportrealm.service.MatchService.listMine(MatchService.java:651)
+	at com.sportrealm.service.MatchService.loadUserCandidateMatches(MatchService.java:676)
+	at com.sportrealm.service.MatchService.listSummaries(MatchService.java:663)
+	at com.sportrealm.service.MatchServiceListSummariesTest.listSummaries_mineOnly_includesDraftTournamentLiveMatchForAssignedScorer(MatchServiceListSummariesTest.java:126)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
