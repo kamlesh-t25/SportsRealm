@@ -17,7 +17,7 @@ Grassroots cricket scoring and tournament management.
 cp .env.example .env
 ```
 
-2. Edit `.env` with your Postgres and Redis URLs:
+2. Edit `.env` with your Postgres and Redis URLs and a JWT secret:
 
 ```bash
 SPRING_DATASOURCE_URL=jdbc:postgresql://HOST:5432/sportrealm
@@ -25,7 +25,10 @@ SPRING_DATASOURCE_USERNAME=...
 SPRING_DATASOURCE_PASSWORD=...
 SPRING_DATA_REDIS_HOST=...
 SPRING_DATA_REDIS_PORT=6379
+JWT_SECRET=sportrealm-dev-secret-change-in-production-min-32-chars
 ```
+
+The app also accepts `SPORTREALM_JWT_SECRET` if you prefer that naming convention.
 
 3. **Google Sign-In (optional):** Create an OAuth 2.0 Client ID in [Google Cloud Console](https://console.cloud.google.com/apis/credentials) (Web application). Add `http://localhost:5173` to authorized JavaScript origins.
 
@@ -44,7 +47,17 @@ Email/password login works without Google configured.
 ```bash
 chmod +x scripts/*.sh
 ./scripts/start-all.sh
+```
 
+On Windows PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-all.ps1
+```
+
+Then start the frontend:
+
+```bash
 cd web && npm install && npm run dev
 ```
 
