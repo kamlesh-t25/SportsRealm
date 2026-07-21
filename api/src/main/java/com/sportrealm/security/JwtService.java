@@ -18,7 +18,7 @@ public class JwtService {
   private final long expiryHours;
 
   public JwtService(
-      @Value("${sportrealm.jwt-secret}") String secret,
+      @Value("${sportrealm.jwt-secret:${JWT_SECRET}}") String secret,
       @Value("${sportrealm.jwt-expiry-hours:24}") long expiryHours) {
     this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     this.expiryHours = expiryHours;
